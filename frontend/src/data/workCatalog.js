@@ -46,9 +46,11 @@ export const WORK = [
   {
     id: "shaik",
     name: "Shaik & Reddy Associates",
-    category: "Corporate",
+    category: "Accounting & tax",
     filters: ["Websites", "UI/UX"],
-    description: "A considered digital presence for professional services.",
+    description:
+      "A website presenting accounting, taxation and compliance services.",
+    image: "/work/shaik.jpg",
     url: "https://shaikandreddyassociates.com/",
     featured: true,
     theme: "theme-legal",
