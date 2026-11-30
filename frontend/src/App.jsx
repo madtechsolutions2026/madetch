@@ -181,9 +181,8 @@ function Contact() {
     };
     try {
       const endpoint =
-        import.meta.env.VITE_CONTACT_API_URL ||
-        "https://formspree.io/f/xyyqpewy";
-      const r = await fetch(endpoint, {
+        import.meta.env.VITE_CONTACT_API_URL || "/api/contact";
+      let r = await fetch(endpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -191,6 +190,23 @@ function Contact() {
         },
         body: JSON.stringify(payload),
       });
+
+      if (!r.ok) {
+        r = await fetch(`https://formsubmit.co/ajax/${COMPANY.email}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            ...payload,
+            _subject: `New Project Enquiry from ${payload.name} (${service})`,
+            _replyto: payload.email,
+            _template: "table",
+          }),
+        });
+      }
+
       if (!r.ok) throw new Error();
       setStatus("success");
       e.target.reset();

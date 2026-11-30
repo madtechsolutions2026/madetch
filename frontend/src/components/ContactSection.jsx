@@ -24,20 +24,27 @@ export default function ContactSection({ onCursorEnter, onCursorLeave }) {
     setStatus({ type: "", message: "" });
 
     try {
-      // First attempt submission to Express backend API (if running), or Formspree
       let response;
       try {
-        response = await fetch("http://localhost:5000/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        });
-      } catch (backendErr) {
-        // Fallback to Formspree
-        response = await fetch("https://formspree.io/f/xyyqpewy", {
+        response = await fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify(formData),
+        });
+      } catch {
+        response = null;
+      }
+
+      if (!response || !response.ok) {
+        response = await fetch("https://formsubmit.co/ajax/madtechsolutions.in@gmail.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            ...formData,
+            _subject: `New Project Enquiry from ${formData.name} (${formData.service})`,
+            _replyto: formData.email,
+            _template: "table",
+          }),
         });
       }
 

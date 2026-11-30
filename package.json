@@ -19,5 +19,10 @@
     "web-engineering"
   ],
   "author": "Mad Tech Solutions <madtechsolutions.in@gmail.com>",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "mongoose": "^9.9.1",
+    "nodemailer": "^10.6.1",
+    "pg": "^8.23.0"
+  }
 }

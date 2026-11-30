@@ -1,3 +1,5 @@
+import nodemailer from "nodemailer";
+
 export const handleContactSubmission = async (req, res, next) => {
   try {
     const { name, email, message, service, phone } = req.body;
@@ -9,7 +11,6 @@ export const handleContactSubmission = async (req, res, next) => {
       });
     }
 
-    // Basic email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       return res.status(400).json({
@@ -18,14 +19,33 @@ export const handleContactSubmission = async (req, res, next) => {
       });
     }
 
-    console.log("[MadTech New Inquiry Received]:", {
-      name,
-      email,
-      phone: phone || "Not provided",
-      service: service || "General inquiry",
-      message,
-      receivedAt: new Date().toISOString(),
-    });
+    const smtpUser = process.env.SMTP_USER;
+    const smtpPass = process.env.SMTP_PASS;
+    const receiver = process.env.CONTACT_EMAIL_RECEIVER || "madtechsolutions.in@gmail.com";
+
+    if (smtpUser && smtpPass) {
+      const transporter = nodemailer.createTransport({
+        service: "gmail",
+        auth: { user: smtpUser, pass: smtpPass },
+      });
+
+      await transporter.sendMail({
+        from: `"MadTech Website" <${smtpUser}>`,
+        to: receiver,
+        replyTo: email,
+        subject: `New Project Enquiry from ${name}${service ? ` (${service})` : ""}`,
+        text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "Not provided"}\nService: ${service || "General"}\n\n${message}`,
+      });
+    } else {
+      console.log("[MadTech New Inquiry Received - SMTP not configured]:", {
+        name,
+        email,
+        phone: phone || "Not provided",
+        service: service || "General inquiry",
+        message,
+        receivedAt: new Date().toISOString(),
+      });
+    }
 
     return res.status(200).json({
       success: true,
