@@ -24,7 +24,6 @@ import useScrollReveal from "./hooks/useScrollReveal";
 import { WORK } from "./data/workCatalog";
 
 import {
-  ProfessionalHome,
   ProfessionalPortfolio,
   ProfessionalWorkCard,
   ProfessionalServices,
@@ -35,6 +34,7 @@ import {
   ProfessionalFooter,
   caseStudies,
 } from "./components/ProfessionalStudio";
+import NeumorphHome from "./components/NeumorphHome";
 
 const ease = [0.22, 1, 0.36, 1];
 const normalize = (p) => p.replace(/\/+$/, "").toLowerCase() || "/";
@@ -149,7 +149,7 @@ function Navigation({ route, onNavigate }) {
   );
 }
 function Home({ onNavigate }) {
-  return <ProfessionalHome onNavigate={onNavigate} />;
+  return <NeumorphHome onNavigate={onNavigate} />;
 }
 function WorkCard(props) {
   return <ProfessionalWorkCard {...props} />;

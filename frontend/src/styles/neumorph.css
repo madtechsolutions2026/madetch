@@ -1,0 +1,1431 @@
+/* ==========================================================================
+   MAD TECH SOLUTIONS — NEUMORPHISM 2.0 DESIGN SYSTEM
+   Palette derived from Mad Tech Solutions logo:
+     - Porcelain Matte Surface: #ECEFF4
+     - Midnight Navy (M/D):     #051329
+     - Electric Cobalt-Cyan (A):#086BFA -> #00A6FF
+   ========================================================================== */
+
+:root {
+  --neu-bg: #eceff4;
+  --neu-surface: #eef1f6;
+  --neu-surface-deep: #e2e7f0;
+  --neu-light: #ffffff;
+  --neu-shadow: #c8d0e0;
+  --neu-shadow-strong: #b8c2d6;
+
+  --neu-navy: #051329;
+  --neu-navy-mid: #0a1f3f;
+  --neu-navy-dark: #020914;
+  --neu-navy-light: #102a54;
+
+  --neu-blue: #2557a7;
+  --neu-blue-deep: #173b7a;
+  --neu-cyan: #3b76d6;
+  --neu-grad: linear-gradient(135deg, #102a54 0%, #2557a7 60%, #3b76d6 100%);
+
+  --neu-ink: #051329;
+  --neu-muted: #4b5a73;
+  --neu-subtle: #64748b;
+
+  --neu-out: 10px 10px 22px var(--neu-shadow), -10px -10px 22px var(--neu-light);
+  --neu-out-sm: 5px 5px 12px var(--neu-shadow), -5px -5px 12px var(--neu-light);
+  --neu-out-xs: 3px 3px 7px var(--neu-shadow), -3px -3px 7px var(--neu-light);
+  --neu-in: inset 6px 6px 12px var(--neu-shadow), inset -6px -6px 12px var(--neu-light);
+  --neu-in-sm: inset 3px 3px 7px var(--neu-shadow), inset -3px -3px 7px var(--neu-light);
+
+  --neu-dark-out: 10px 10px 24px var(--neu-navy-dark), -8px -8px 20px var(--neu-navy-light);
+  --neu-dark-in: inset 6px 6px 14px var(--neu-navy-dark), inset -5px -5px 12px var(--neu-navy-light);
+
+  --neu-radius-xl: 32px;
+  --neu-radius-lg: 22px;
+  --neu-radius-md: 16px;
+  --neu-radius-pill: 999px;
+}
+
+/* Override base studio-theme to unify the entire site with Neumorphism 2.0 */
+html:has(body.studio-theme),
+body.studio-theme {
+  background-color: var(--neu-bg);
+  color: var(--neu-ink);
+}
+
+body.studio-theme .studio {
+  background-color: var(--neu-bg);
+  color: var(--neu-ink);
+}
+
+/* Accessible high-contrast focus indicator (MWG accessibility) */
+body.studio-theme :where(a:any-link, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--neu-blue);
+  outline-offset: 3px;
+}
+
+/* ---------------- Tactile Floating Navbar ---------------- */
+body.studio-theme .s-nav {
+  position: sticky;
+  top: 14px;
+  z-index: 40;
+  width: min(1240px, calc(100% - 32px));
+  margin: 14px auto 0;
+  padding: 10px 18px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-sm);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  backdrop-filter: blur(10px);
+}
+
+body.studio-theme .s-nav .brand {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--neu-radius-pill);
+}
+
+body.studio-theme .s-nav .brand img {
+  height: 36px;
+  width: auto;
+  display: block;
+}
+
+body.studio-theme .s-nav .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-bg);
+  box-shadow: var(--neu-in-sm);
+}
+
+body.studio-theme .s-nav .nav-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 38px;
+  padding: 0 16px;
+  border-radius: var(--neu-radius-pill);
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--neu-muted);
+  text-decoration: none;
+  transition: color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+body.studio-theme .s-nav .nav-links a:hover {
+  color: var(--neu-ink);
+}
+
+body.studio-theme .s-nav .nav-links a[aria-current="page"] {
+  color: var(--neu-blue-deep);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+}
+
+body.studio-theme .s-nav .nav-links .nav-dot {
+  display: none;
+}
+
+body.studio-theme .s-nav .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  padding: 0 20px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-navy);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 4px 6px 14px rgba(5, 19, 41, 0.22), -3px -3px 10px rgba(255, 255, 255, 0.8);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.studio-theme .s-nav .nav-cta:hover {
+    transform: translateY(-1px);
+    background: var(--neu-blue-deep);
+    box-shadow: 6px 10px 18px rgba(5, 19, 41, 0.28), -3px -3px 10px rgba(255, 255, 255, 0.9);
+  }
+}
+
+@media (max-width: 900px) {
+  body.studio-theme .s-nav {
+    border-radius: var(--neu-radius-lg);
+    padding: 10px 14px;
+  }
+  body.studio-theme .s-nav .nav-links.opened {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+    border-radius: var(--neu-radius-lg);
+    background: var(--neu-surface);
+    box-shadow: var(--neu-out);
+  }
+}
+
+/* ---------------- Layout Container ---------------- */
+.neu-shell {
+  width: min(1240px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.studio .neu-section {
+  padding-block: clamp(56px, 7vw, 96px);
+}
+
+/* ---------------- Tactile Surfaces & Buttons ---------------- */
+.neu-card {
+  background: var(--neu-surface);
+  border-radius: var(--neu-radius-xl);
+  box-shadow: var(--neu-out);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.neu-card-sm {
+  background: var(--neu-surface);
+  border-radius: var(--neu-radius-lg);
+  box-shadow: var(--neu-out-sm);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+}
+
+.neu-well {
+  background: var(--neu-bg);
+  border-radius: var(--neu-radius-lg);
+  box-shadow: var(--neu-in);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.neu-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 36px;
+  padding: 0 16px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--neu-navy);
+}
+
+.neu-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neu-blue);
+  box-shadow: 0 0 0 4px rgba(8, 107, 250, 0.18);
+}
+
+.neu-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-block-size: 48px;
+  padding: 0 24px;
+  border-radius: var(--neu-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: var(--neu-surface);
+  color: var(--neu-navy);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--neu-out-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, color 0.18s ease;
+}
+
+.neu-btn:hover {
+  color: var(--neu-blue-deep);
+}
+
+.neu-btn:active {
+  box-shadow: var(--neu-in-sm);
+}
+
+.studio .neu-btn-primary {
+  background: var(--neu-grad);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 6px 8px 20px rgba(37, 87, 167, 0.28), -4px -4px 12px rgba(255, 255, 255, 0.85);
+}
+
+.studio .neu-btn-primary:hover {
+  color: #ffffff;
+}
+
+.neu-btn-primary:active {
+  box-shadow: inset 3px 4px 10px rgba(2, 16, 48, 0.45);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .neu-btn:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.neu-icon-orb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+  color: var(--neu-blue);
+  flex-shrink: 0;
+}
+
+.neu-btn-primary .neu-icon-orb {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+  color: #ffffff;
+}
+
+/* ---------------- Hero Section (Image 2 Inspired + Logo Colors) ---------------- */
+.studio .neu-hero {
+  padding-top: clamp(44px, 5.5vw, 72px);
+  padding-bottom: clamp(44px, 6vw, 76px);
+}
+
+.neu-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+.neu-hero-title {
+  margin-top: 20px;
+  font-size: clamp(40px, 4.7vw, 64px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.038em;
+  color: var(--neu-navy);
+}
+
+.neu-hero-title .neu-accent-text {
+  color: var(--neu-blue);
+  display: inline-block;
+}
+
+.neu-hero-sub {
+  margin-top: 20px;
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--neu-muted);
+}
+
+.neu-hero-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.neu-hero-tiles {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.neu-mini-tile {
+  padding: 16px 14px;
+  border-radius: var(--neu-radius-md);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-sm);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.neu-mini-tile-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--neu-bg);
+  box-shadow: var(--neu-in-sm);
+  color: var(--neu-blue);
+}
+
+.neu-mini-tile strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--neu-navy);
+  line-height: 1.25;
+}
+
+.neu-mini-tile span {
+  font-size: 12px;
+  color: var(--neu-muted);
+  line-height: 1.35;
+}
+
+/* Right Hero Showcase Card */
+.neu-showcase-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.neu-showcase-stage {
+  position: relative;
+  border-radius: var(--neu-radius-lg);
+  background: radial-gradient(circle at 30% 25%, #f7f9fc 0%, #e5eaf3 100%);
+  box-shadow: var(--neu-in);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.neu-showcase-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.neu-stage-index {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 8px 14px;
+  border-radius: var(--neu-radius-md);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-sm);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--neu-navy);
+  letter-spacing: 0.04em;
+}
+
+.neu-stage-index span {
+  color: var(--neu-muted);
+  font-weight: 500;
+}
+
+.neu-showcase-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.neu-showcase-meta h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--neu-navy);
+}
+
+.neu-showcase-meta p {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--neu-muted);
+  max-width: 36ch;
+}
+
+/* Accessible Single-Row Tablist (MWG tabs guidance) */
+.neu-tablist {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-bg);
+  box-shadow: var(--neu-in-sm);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.neu-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.neu-tab {
+  position: relative;
+  flex: none;
+  min-block-size: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--neu-radius-pill);
+  background: transparent;
+  color: var(--neu-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.neu-tab:hover {
+  color: var(--neu-navy);
+}
+
+.neu-tab[aria-selected="true"] {
+  background: var(--neu-surface);
+  color: var(--neu-blue-deep);
+  box-shadow: var(--neu-out-xs);
+}
+
+/* Non-color indicator for WCAG 1.4.1 & forced-colors mode */
+.neu-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 18px 4px;
+  border-block-end: 2px solid var(--neu-blue);
+}
+
+/* Trust / Proof Strip */
+.neu-proof-strip {
+  margin-top: 28px;
+  padding: 18px 24px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-sm);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.neu-proof-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.neu-proof-item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--neu-navy);
+}
+
+.neu-proof-item span {
+  display: block;
+  font-size: 13px;
+  color: var(--neu-muted);
+}
+
+/* ---------------- Section 2: Interactive Capabilities & Scope Estimator (Image 1 Controls) ---------------- */
+.neu-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.neu-section-head h2 {
+  margin-top: 14px;
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--neu-navy);
+}
+
+.neu-section-head p {
+  max-width: 44ch;
+  font-size: 16px;
+  color: var(--neu-muted);
+}
+
+.neu-lab-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.neu-cap-list {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.neu-cap-option {
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  border-radius: var(--neu-radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.neu-cap-option[aria-pressed="true"] {
+  background: var(--neu-bg);
+  box-shadow: var(--neu-in);
+  border-color: rgba(8, 107, 250, 0.28);
+}
+
+.neu-cap-option-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.neu-cap-check {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+  color: var(--neu-muted);
+  flex-shrink: 0;
+}
+
+.neu-cap-option[aria-pressed="true"] .neu-cap-check {
+  background: var(--neu-grad);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(8, 107, 250, 0.35);
+}
+
+.neu-cap-option strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--neu-navy);
+}
+
+.neu-cap-option span {
+  display: block;
+  font-size: 13px;
+  color: var(--neu-muted);
+  margin-top: 2px;
+}
+
+.neu-cap-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--neu-blue-deep);
+  padding: 6px 12px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+  white-space: nowrap;
+}
+
+/* Right: Interactive Tactile Estimator Card */
+.neu-estimator {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.neu-estimator-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.neu-estimator-head h3 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--neu-navy);
+}
+
+/* Tactile ON/OFF Pill Switch (Image 1 inspired) */
+.neu-switch-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neu-navy);
+}
+
+.neu-switch {
+  position: relative;
+  width: 66px;
+  height: 36px;
+  border-radius: var(--neu-radius-pill);
+  border: 0;
+  background: var(--neu-bg);
+  box-shadow: var(--neu-in-sm);
+  cursor: pointer;
+  padding: 4px;
+  transition: background 0.25s ease;
+}
+
+.neu-switch[aria-checked="true"] {
+  background: var(--neu-grad);
+  box-shadow: inset 2px 3px 8px rgba(2, 16, 48, 0.4);
+}
+
+.neu-switch-thumb {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--neu-surface);
+  box-shadow: 2px 3px 6px rgba(5, 19, 41, 0.25);
+  display: block;
+  transition: transform 0.22s ease;
+}
+
+.neu-switch[aria-checked="true"] .neu-switch-thumb {
+  transform: translateX(30px);
+}
+
+/* Tactile Range Slider (Image 1 inspired) */
+.neu-slider-block {
+  padding: 20px;
+  border-radius: var(--neu-radius-lg);
+  background: var(--neu-bg);
+  box-shadow: var(--neu-in-sm);
+}
+
+.neu-slider-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+}
+
+.neu-slider-label label {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--neu-muted);
+}
+
+.neu-slider-label output {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--neu-navy);
+}
+
+.neu-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: var(--neu-radius-pill);
+  background: linear-gradient(
+    to right,
+    #2557a7 0%,
+    #3b76d6 var(--slider-pct, 50%),
+    #d4dce9 var(--slider-pct, 50%),
+    #d4dce9 100%
+  );
+  box-shadow: inset 2px 2px 5px rgba(5, 19, 41, 0.16);
+  cursor: pointer;
+}
+
+.neu-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--neu-surface);
+  border: 4px solid var(--neu-blue);
+  box-shadow: 0 4px 10px rgba(8, 107, 250, 0.35);
+}
+
+.neu-range::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--neu-surface);
+  border: 4px solid var(--neu-blue);
+  box-shadow: 0 4px 10px rgba(8, 107, 250, 0.35);
+}
+
+.neu-deliverables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.neu-chip {
+  padding: 8px 14px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neu-navy);
+}
+
+/* ---------------- Section 3: Midnight Navy Contrast Band (Image 3 & 4 Inspired) ---------------- */
+.studio .neu-navy-band {
+  background: radial-gradient(circle at 80% 15%, #0c2752 0%, var(--neu-navy) 58%, #030d1d 100%);
+  color: #f1f5f9;
+  padding-block: clamp(64px, 8vw, 104px);
+  border-radius: clamp(28px, 4vw, 48px);
+  margin-inline: clamp(8px, 1.5vw, 20px);
+  box-shadow: 0 24px 60px rgba(5, 19, 41, 0.28);
+}
+
+.neu-navy-band .neu-pill-badge {
+  background: var(--neu-navy-mid);
+  color: #e2e8f0;
+  box-shadow: var(--neu-dark-out);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.neu-navy-band h2 {
+  color: #ffffff;
+}
+
+.neu-navy-band .neu-section-head p {
+  color: #b4c3d9;
+}
+
+.neu-gauges-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.neu-gauge-card {
+  padding: 28px 24px;
+  border-radius: var(--neu-radius-xl);
+  background: var(--neu-navy);
+  box-shadow: var(--neu-dark-out);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.neu-gauge-ring {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--neu-navy);
+  box-shadow: var(--neu-dark-in);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.neu-gauge-ring svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.neu-gauge-val {
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.neu-gauge-info strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.neu-gauge-info span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a9bad3;
+}
+
+/* Featured Work Cards inside Navy Band */
+.neu-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.neu-work-card {
+  padding: 20px;
+  border-radius: var(--neu-radius-xl);
+  background: var(--neu-navy);
+  box-shadow: var(--neu-dark-out);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .neu-work-card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.neu-work-thumb {
+  border-radius: var(--neu-radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--neu-navy-dark);
+  box-shadow: var(--neu-dark-in);
+}
+
+.neu-work-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.neu-work-body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.neu-work-cat {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #58b8ff;
+}
+
+.neu-work-body h3 {
+  margin-top: 4px;
+  font-size: 21px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.neu-work-body p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #b4c3d9;
+}
+
+.neu-dark-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--neu-navy-mid);
+  box-shadow: var(--neu-dark-out);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.neu-dark-btn:hover {
+  background: var(--neu-grad);
+}
+
+/* ---------------- Section 4: FAQ & Conversion Band ---------------- */
+.neu-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.neu-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.neu-faq-item {
+  border-radius: var(--neu-radius-lg);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-sm);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  overflow: hidden;
+}
+
+.neu-faq-trigger {
+  width: 100%;
+  min-block-size: 56px;
+  padding: 16px 20px;
+  border: 0;
+  background: transparent;
+  color: var(--neu-navy);
+  font-size: 16px;
+  font-weight: 650;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.neu-faq-answer {
+  padding: 0 20px 18px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--neu-muted);
+}
+
+.neu-cta-panel {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.neu-cta-panel h3 {
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--neu-navy);
+}
+
+.neu-cta-panel p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--neu-muted);
+}
+
+.neu-contact-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.neu-contact-row {
+  padding: 14px 18px;
+  border-radius: var(--neu-radius-md);
+  background: var(--neu-bg);
+  box-shadow: var(--neu-in-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--neu-navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.neu-contact-row:hover {
+  color: var(--neu-blue-deep);
+}
+
+/* ---------------- Responsive Breakpoints ---------------- */
+@media (max-width: 1024px) {
+  .neu-hero-grid,
+  .neu-lab-grid,
+  .neu-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+  .neu-gauges-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .neu-hero-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .neu-proof-strip,
+  .neu-work-grid {
+    grid-template-columns: 1fr;
+  }
+  .neu-proof-strip {
+    border-radius: var(--neu-radius-lg);
+  }
+}
+
+
+/* ==========================================================================
+   UNIFIED NEUMORPHISM 2.0 FOR ALL REMAINING PAGES
+   (/portfolio, /services, /about, /contact, /work/:id, footer, 404)
+   ========================================================================== */
+
+:root {
+  --f-ink: var(--neu-navy);
+  --f-blue: var(--neu-blue);
+  --f-line: #d4dce9;
+  --f-muted: var(--neu-muted);
+}
+
+body.studio-theme {
+  --bg: var(--neu-bg);
+  --ink: var(--neu-navy);
+  --ink-dim: var(--neu-muted);
+  --hairline: #d4dce9;
+  --blue: var(--neu-blue);
+}
+
+.studio h1 em,
+.studio h2 em,
+.studio .f-page-heading h1 span {
+  color: var(--neu-blue);
+}
+
+.studio .f-wrap,
+.studio .p-wrap,
+.studio .s-section {
+  width: min(1240px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.studio .f-page-heading,
+.studio .p-page-heading,
+.studio .f-case-heading,
+.studio .page-intro {
+  padding-top: clamp(44px, 5.5vw, 76px);
+  padding-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+.studio .f-section {
+  padding-block: clamp(40px, 5vw, 72px);
+}
+
+.studio .f-kicker,
+.studio .p-eyebrow,
+.studio .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 34px;
+  padding: 0 14px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--neu-navy);
+  margin-bottom: 16px;
+}
+
+.studio .s-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 48px;
+  padding: 0 22px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-grad);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 6px 8px 20px rgba(37, 87, 167, 0.28), -4px -4px 12px rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.studio .s-button.pale {
+  background: var(--neu-surface);
+  color: var(--neu-navy);
+  box-shadow: var(--neu-out-sm);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+.studio .f-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 42px;
+  padding: 0 18px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: var(--neu-navy);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.studio .f-text-link:hover {
+  color: var(--neu-blue);
+}
+
+/* ---------------- Portfolio Page ---------------- */
+.studio .f-portfolio-tools {
+  padding: 18px 20px;
+  border-radius: var(--neu-radius-xl);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-sm);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  margin-bottom: 28px;
+}
+
+.studio .f-portfolio-tools input[type="search"],
+.studio .f-portfolio-tools input[type="text"] {
+  min-block-size: 44px;
+  padding: 0 16px;
+  border-radius: var(--neu-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: var(--neu-bg);
+  box-shadow: var(--neu-in-sm);
+  color: var(--neu-navy);
+}
+
+.studio .f-portfolio-tools button {
+  min-block-size: 40px;
+  padding: 0 16px;
+  border-radius: var(--neu-radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+  color: var(--neu-muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.studio .f-portfolio-tools button[aria-pressed="true"],
+.studio .f-portfolio-tools button.active {
+  background: var(--neu-navy);
+  color: #ffffff;
+  box-shadow: 4px 6px 14px rgba(5, 19, 41, 0.22);
+}
+
+.studio .f-project-grid {
+  gap: 24px;
+}
+
+.studio .f-project-link {
+  padding: 18px;
+  border-radius: var(--neu-radius-xl);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .studio .f-project-link:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.studio .f-project-visual {
+  border-radius: var(--neu-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--neu-in-sm);
+  background: var(--neu-bg);
+}
+
+.studio .f-project-open {
+  border-radius: 50%;
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+  color: var(--neu-navy);
+}
+
+/* ---------------- Services & Process ---------------- */
+.studio .f-capability-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio .f-capability-tabs button {
+  padding: 16px 20px;
+  border-radius: var(--neu-radius-lg);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  color: var(--neu-navy);
+  text-align: left;
+  cursor: pointer;
+}
+
+.studio .f-capability-tabs button[aria-selected="true"],
+.studio .f-capability-tabs button.active {
+  background: var(--neu-bg);
+  box-shadow: var(--neu-in);
+  color: var(--neu-blue-deep);
+  border-color: rgba(37, 87, 167, 0.28);
+}
+
+.studio .f-capability-panel {
+  padding: 28px;
+  border-radius: var(--neu-radius-xl);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.studio .f-process-grid {
+  gap: 20px;
+}
+
+.studio .f-process-grid > * {
+  padding: 24px;
+  border-radius: var(--neu-radius-xl);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-sm);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.studio .f-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--neu-bg);
+  box-shadow: var(--neu-in-sm);
+  color: var(--neu-blue);
+  font-weight: 700;
+}
+
+/* CTA Contrast Band on Services / Sub-pages */
+.studio .f-cta {
+  padding: clamp(40px, 5vw, 68px);
+  border-radius: var(--neu-radius-xl);
+  background: radial-gradient(circle at 80% 15%, #0c2752 0%, var(--neu-navy) 62%, #030d1d 100%);
+  color: #ffffff;
+  box-shadow: 0 24px 60px rgba(5, 19, 41, 0.24);
+  margin-block: clamp(32px, 4vw, 56px);
+}
+
+.studio .f-cta h2,
+.studio .f-cta h3,
+.studio .f-cta strong {
+  color: #ffffff;
+}
+
+.studio .f-cta p {
+  color: #b4c3d9;
+}
+
+/* ---------------- About & Case Study Pages ---------------- */
+.studio .f-about-image,
+.studio .f-case-art,
+.studio .f-case-meta,
+.studio .f-case-detail {
+  border-radius: var(--neu-radius-xl);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  padding: 24px;
+}
+
+.studio .f-about-image img,
+.studio .f-case-art img {
+  border-radius: var(--neu-radius-lg);
+}
+
+/* ---------------- Contact Page ---------------- */
+.studio .contact-page {
+  padding-top: clamp(44px, 5.5vw, 72px);
+  padding-bottom: clamp(48px, 6vw, 84px);
+  gap: 32px;
+}
+
+.studio .contact-details > a,
+.studio .contact-details > div {
+  padding: 16px 20px;
+  border-radius: var(--neu-radius-lg);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-sm);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.studio .contact-form-card {
+  padding: clamp(24px, 3vw, 36px);
+  border-radius: var(--neu-radius-xl);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+.studio .contact-form-card input,
+.studio .contact-form-card textarea {
+  border-radius: var(--neu-radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: var(--neu-bg);
+  box-shadow: var(--neu-in-sm);
+  color: var(--neu-navy);
+  padding: 12px 16px;
+}
+
+.studio .service-options button {
+  min-block-size: 40px;
+  padding: 0 16px;
+  border-radius: var(--neu-radius-pill);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-xs);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  color: var(--neu-navy);
+}
+
+.studio .service-options button.active {
+  background: var(--neu-navy);
+  color: #ffffff;
+  box-shadow: 4px 6px 14px rgba(5, 19, 41, 0.22);
+}
+
+.studio .contact-next > div > div {
+  padding: 24px;
+  border-radius: var(--neu-radius-xl);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out-sm);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
+
+/* ---------------- Tactile Footer ---------------- */
+.studio .s-footer {
+  width: min(1240px, calc(100% - 32px));
+  margin: 24px auto 28px;
+  padding: 32px 28px;
+  border-radius: var(--neu-radius-xl);
+  background: var(--neu-surface);
+  box-shadow: var(--neu-out);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+}
