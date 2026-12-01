@@ -160,7 +160,7 @@ function CTA({ onNavigate }) {
 function Portfolio({ onNavigate }) {
   return <ProfessionalPortfolio onNavigate={onNavigate} />;
 }
-function Contact() {
+function Contact({ onNavigate }) {
   const [service, setService] = useState("Website"),
     [status, setStatus] = useState(""),
     [busy, setBusy] = useState(false);
@@ -208,8 +208,19 @@ function Contact() {
       }
 
       if (!r.ok) throw new Error();
+      try {
+        sessionStorage.setItem(
+          "madtech_last_enquiry",
+          JSON.stringify({
+            name: String(payload.name || ""),
+            email: String(payload.email || ""),
+            service,
+          }),
+        );
+      } catch {}
       setStatus("success");
       e.target.reset();
+      if (onNavigate) onNavigate(null, "/thank-you");
     } catch {
       setStatus("error");
     } finally {
@@ -406,6 +417,111 @@ function Contact() {
     </>
   );
 }
+function ThankYou({ onNavigate }) {
+  let enquiry = null;
+  try {
+    const raw = sessionStorage.getItem("madtech_last_enquiry");
+    if (raw) enquiry = JSON.parse(raw);
+  } catch {}
+  const firstName = enquiry?.name ? enquiry.name.trim().split(/\s+/)[0] : "";
+
+  return (
+    <>
+      <section className="s-section contact-page">
+        <Reveal className="contact-heading">
+          <Label>ENQUIRY RECEIVED</Label>
+          <h1>
+            Thank you{firstName ? `, ${firstName}` : ""}.
+            <br />
+            <em>We’ve got it.</em>
+          </h1>
+          <p>
+            {enquiry?.service
+              ? `Your ${enquiry.service.toLowerCase()} enquiry has been received. `
+              : "Your project enquiry has been received. "}
+            {enquiry?.email
+              ? `We’ll reply to ${enquiry.email} within 24 hours with next steps.`
+              : "We’ll follow up using the contact details you provided within 24 hours."}
+          </p>
+          <div className="hero-actions" style={{ marginTop: "1.5rem", display: "flex", flexWrap: "wrap", gap: "0.875rem" }}>
+            <LinkButton href="/" onNavigate={onNavigate}>
+              Back to home
+            </LinkButton>
+            <LinkButton href="/portfolio" onNavigate={onNavigate} pale>
+              Explore our work
+            </LinkButton>
+          </div>
+        </Reveal>
+        <Reveal className="contact-form-card" delay={0.12}>
+          <div className="form-card-heading">
+            <span>Direct channels</span>
+            <CheckCircle2 size={22} />
+          </div>
+          <p style={{ marginBottom: "1.25rem", opacity: 0.82 }}>
+            Need to share urgent files or jump on a quick call right away? Reach us directly below.
+          </p>
+          <div className="contact-details">
+            <a href={`mailto:${COMPANY.email}`}>
+              <Mail size={19} />
+              <span>
+                WRITE TO US<strong>{COMPANY.email}</strong>
+              </span>
+              <ArrowUpRight size={18} />
+            </a>
+            <a
+              href="https://wa.me/917095682464"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Phone size={19} />
+              <span>
+                CALL OR WHATSAPP<strong>{COMPANY.phone}</strong>
+              </span>
+              <ArrowUpRight size={18} />
+            </a>
+            <div>
+              <MapPin size={19} />
+              <span>
+                LOCATION<strong>Hyderabad, India</strong>
+              </span>
+              <Globe2 size={18} />
+            </div>
+          </div>
+          <div className="contact-stamp">
+            <span className="available-dot" /> HYDERABAD, TELANGANA, INDIA
+          </div>
+        </Reveal>
+      </section>
+      <section className="s-section contact-next">
+        <Reveal>
+          <Label>WHAT HAPPENS NEXT?</Label>
+        </Reveal>
+        <div>
+          {[
+            [
+              "Discuss the requirements.",
+              "A conversation about your goals, audience, and the details that matter.",
+            ],
+            [
+              "Review the scope and estimate.",
+              "The right approach, a realistic scope, and a written estimate.",
+            ],
+            [
+              "Design, develop and review.",
+              "Design, development, and thoughtful collaboration from start to finish.",
+            ],
+          ].map(([a, b], i) => (
+            <Reveal key={a} delay={i * 0.1}>
+              <span>0{i + 1}</span>
+              <h3>{a}</h3>
+              <p>{b}</p>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
 function Footer({ onNavigate }) {
   return <ProfessionalFooter onNavigate={onNavigate} />;
 }
@@ -449,7 +565,9 @@ export default function App() {
         ? "Our work"
         : route === "/contact"
           ? "Contact"
-          : route === "/services"
+          : route === "/thank-you"
+            ? "Thank you"
+            : route === "/services"
             ? "Design, UI/UX & development"
             : route === "/about"
               ? "About us"
@@ -468,7 +586,7 @@ export default function App() {
     route.startsWith("/work/") && caseStudies[route.slice(6)]
       ? route.slice(6)
       : null;
-  const known = ["/", "/portfolio", "/contact", "/services", "/about"].includes(
+  const known = ["/", "/portfolio", "/contact", "/thank-you", "/services", "/about"].includes(
     route,
   );
   return (
@@ -502,7 +620,9 @@ export default function App() {
                 {route === "/portfolio" ? (
                   <Portfolio onNavigate={navigate} />
                 ) : route === "/contact" ? (
-                  <Contact />
+                  <Contact onNavigate={navigate} />
+                ) : route === "/thank-you" ? (
+                  <ThankYou onNavigate={navigate} />
                 ) : route === "/about" ? (
                   <ProfessionalAbout onNavigate={navigate} />
                 ) : caseId ? (
