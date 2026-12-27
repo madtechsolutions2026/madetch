@@ -35,6 +35,9 @@ import {
   caseStudies,
 } from "./components/ProfessionalStudio";
 import NeumorphHome from "./components/NeumorphHome";
+import ServicePage, { ServiceLinks } from "./components/ServicePage";
+import { SERVICE_BY_PATH } from "./data/servicePages";
+import { getSeo } from "./data/seo";
 
 const ease = [0.22, 1, 0.36, 1];
 const normalize = (p) => p.replace(/\/+$/, "").toLowerCase() || "/";
@@ -165,7 +168,9 @@ function Contact({ onNavigate }) {
     [status, setStatus] = useState(""),
     [busy, setBusy] = useState(false);
   const project =
-    new URLSearchParams(window.location.search).get("project") || "";
+    typeof window === "undefined"
+      ? ""
+      : new URLSearchParams(window.location.search).get("project") || "";
   async function submit(e) {
     e.preventDefault();
     if (busy) return;
@@ -525,8 +530,11 @@ function ThankYou({ onNavigate }) {
 function Footer({ onNavigate }) {
   return <ProfessionalFooter onNavigate={onNavigate} />;
 }
-export default function App() {
-  const [route, setRoute] = useState(() => normalize(window.location.pathname));
+/* `initialPath` is only passed when the page is rendered at build time. */
+export default function App({ initialPath }) {
+  const [route, setRoute] = useState(() =>
+    normalize(initialPath || window.location.pathname),
+  );
   const mainRef = useRef(null);
   const legal = LEGAL_BY_PATH[route];
   const product = route === "/squadride";
@@ -560,24 +568,13 @@ export default function App() {
       "sr-page",
       product || Boolean(legal?.path.startsWith("/squadride")),
     );
-    const title =
-      route === "/portfolio"
-        ? "Our work"
-        : route === "/contact"
-          ? "Contact"
-          : route === "/thank-you"
-            ? "Thank you"
-            : route === "/services"
-            ? "Design, UI/UX & development"
-            : route === "/about"
-              ? "About us"
-              : route.startsWith("/work/")
-                ? "Project details"
-                : "Make Anything Digital";
-    if (!legacy) document.title = `${title} — MadTech Solutions`;
+    const seo = getSeo(route);
+    document.title = seo.title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", seo.description);
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical)
-      canonical.href = `https://www.madtechsolutions.tech${route === "/" ? "/" : route}`;
+    if (canonical && seo.canonical) canonical.href = seo.canonical;
     return () => {
       document.body.classList.remove("studio-theme", "sr-page");
     };
@@ -627,6 +624,11 @@ export default function App() {
                   <ProfessionalAbout onNavigate={navigate} />
                 ) : caseId ? (
                   <ProfessionalCaseStudy id={caseId} onNavigate={navigate} />
+                ) : SERVICE_BY_PATH[route] ? (
+                  <ServicePage
+                    page={SERVICE_BY_PATH[route]}
+                    onNavigate={navigate}
+                  />
                 ) : route === "/services" ? (
                   <>
                     <section className="p-wrap p-page-heading">
@@ -642,6 +644,14 @@ export default function App() {
                       </p>
                     </section>
                     <ProfessionalServices onNavigate={navigate} />
+                    <div className="f-wrap sv-body">
+                      <section>
+                        <h2>Services in detail</h2>
+                        <div>
+                          <ServiceLinks onNavigate={navigate} />
+                        </div>
+                      </section>
+                    </div>
                     <ProfessionalProcess />
                     <ProfessionalCTA onNavigate={navigate} />
                   </>

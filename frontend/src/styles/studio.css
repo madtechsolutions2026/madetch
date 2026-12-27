@@ -2790,3 +2790,73 @@ html:has(body.studio-theme) {
   text-transform: none;
   letter-spacing: 0;
 }
+
+/* Service landing pages */
+.sv-body > section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 24px 60px;
+  padding-block: 45px;
+  border-top: 1px solid #dfe4ea;
+}
+.sv-body h2,
+.sv-title {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.studio h2.sv-title {
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+.studio .f-footer-links > div {
+  flex-wrap: wrap;
+}
+.sv-body p,
+.sv-body li {
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 65ch;
+}
+.sv-body p + p,
+.sv-body p + .f-text-link {
+  margin-top: 16px;
+}
+.sv-body ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.sv-body li {
+  display: flex;
+  gap: 12px;
+}
+.sv-body li > svg {
+  flex: none;
+  margin-top: 6px;
+  color: #086bfa;
+}
+.sv-faq + .sv-faq {
+  margin-top: 26px;
+}
+.sv-faq h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.sv-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  .sv-body > section {
+    grid-template-columns: 1fr;
+    padding-block: 34px;
+  }
+}

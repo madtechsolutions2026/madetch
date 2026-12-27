@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { COMPANY } from "../data/siteContent";
 import { LEGAL_DOCS } from "../data/legalContent";
+import { SERVICE_PAGES } from "../data/servicePages";
 const DigitalMatter = lazy(() => import("./DigitalMatter"));
 
 export const SHOWCASE = [
@@ -1005,6 +1006,7 @@ export function ProfessionalFooter({ onNavigate }) {
             {[
               ["/portfolio", "Work"],
               ["/services", "Services"],
+              ...SERVICE_PAGES.map((p) => [p.path, p.nav]),
               ["/about", "About"],
               ["/contact", "Contact"],
             ].map(([to, label]) => (
