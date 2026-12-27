@@ -14,10 +14,6 @@ export default function LegalPage({ doc, onNavigate }) {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = `${doc.title} — ${COMPANY.name}`;
-    return () => {
-      document.title = `${COMPANY.name} — Make Anything Digital`;
-    };
   }, [doc]);
 
   return (

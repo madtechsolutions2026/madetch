@@ -117,7 +117,7 @@ const GAUGES = [
   },
 ];
 
-const FAQS = [
+export const HOME_FAQS = [
   {
     q: "How does your 48-hour working demo work?",
     a: "Share your brief and goals. Within 48 hours we build and send a live, interactive slice tailored to your brand — never a generic template. If it excites you, we move into full sprint engineering.",
@@ -618,7 +618,7 @@ export default function NeumorphHome({ onNavigate }) {
             </h2>
 
             <div className="neu-faq-list">
-              {FAQS.map((item, idx) => {
+              {HOME_FAQS.map((item, idx) => {
                 const isOpen = openFaq === idx;
                 return (
                   <div key={item.q} className="neu-faq-item">

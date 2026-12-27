@@ -18,10 +18,6 @@ export default function SquadRideLanding({ onNavigate, onCursorEnter, onCursorLe
 
   useEffect(() => {
     window.scrollTo(0, 0);
-    document.title = `SquadRide — ${SQUADRIDE.promise} | ${COMPANY.name}`;
-    return () => {
-      document.title = `${COMPANY.name} — Make Anything Digital`;
-    };
   }, []);
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
