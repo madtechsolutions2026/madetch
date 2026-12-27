@@ -67,7 +67,7 @@ export default function ContactSection({ onCursorEnter, onCursorLeave }) {
     } catch (err) {
       setStatus({
         type: "error",
-        message: "Message could not be sent online. Please chat directly on WhatsApp (+91 70956 82464) or email us.",
+        message: "Message could not be sent online. Please chat directly on WhatsApp (+91 89195 83106) or email us.",
       });
     } finally {
       setLoading(false);
@@ -105,7 +105,7 @@ export default function ContactSection({ onCursorEnter, onCursorLeave }) {
             </a>
 
             <a
-              href="https://wa.me/917095682464"
+              href="https://wa.me/918919583106"
               target="_blank"
               rel="noopener noreferrer"
               className="contact-link"
@@ -116,11 +116,11 @@ export default function ContactSection({ onCursorEnter, onCursorLeave }) {
                 <MessageSquare size={16} className="text-green-400" />
                 WhatsApp
               </span>
-              <span className="channel-val">+91 70956 82464</span>
+              <span className="channel-val">+91 89195 83106</span>
             </a>
 
             <a
-              href="tel:+917095682464"
+              href="tel:+918919583106"
               className="contact-link"
               onMouseEnter={() => onCursorEnter("Call us")}
               onMouseLeave={onCursorLeave}
@@ -129,7 +129,7 @@ export default function ContactSection({ onCursorEnter, onCursorLeave }) {
                 <Phone size={16} className="text-blue-400" />
                 Phone
               </span>
-              <span className="channel-val">+91 70956 82464</span>
+              <span className="channel-val">+91 89195 83106</span>
             </a>
           </div>
 

@@ -32,7 +32,7 @@ const PAGES = {
   "/contact": {
     title: "Contact MadTech Solutions | Hyderabad",
     description:
-      "Tell MadTech Solutions what you need built. Send an enquiry, email, call or WhatsApp +91 70956 82464 to discuss your website, app or software.",
+      "Tell MadTech Solutions what you need built. Send an enquiry, email, call or WhatsApp +91 89195 83106 to discuss your website, app or software.",
   },
   "/squadride": {
     title: "SquadRide: Group Ride Coordination App | MadTech Solutions",
