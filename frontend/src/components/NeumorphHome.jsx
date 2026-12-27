@@ -659,7 +659,7 @@ export default function NeumorphHome({ onNavigate }) {
                 rel="noopener noreferrer"
                 className="neu-contact-row"
               >
-                <span>WhatsApp Business · +91 891 958 3106</span>
+                <span>WhatsApp Business · +91 89195 83106</span>
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
               <a href={`mailto:${COMPANY.email}`} className="neu-contact-row">

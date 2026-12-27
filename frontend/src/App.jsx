@@ -263,7 +263,7 @@ function Contact({ onNavigate }) {
               <ArrowUpRight size={18} />
             </a>
             <a
-              href="https://wa.me/917095682464"
+              href="https://wa.me/918919583106"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -386,7 +386,7 @@ function Contact({ onNavigate }) {
               <p className="form-status" role="alert">
                 We couldn’t send this right now. Please{" "}
                 <a href={`mailto:${COMPANY.email}`}>email us</a> or{" "}
-                <a href="https://wa.me/917095682464">message us on WhatsApp</a>.
+                <a href="https://wa.me/918919583106">message us on WhatsApp</a>.
               </p>
             )}
           </form>
@@ -474,7 +474,7 @@ function ThankYou({ onNavigate }) {
               <ArrowUpRight size={18} />
             </a>
             <a
-              href="https://wa.me/917095682464"
+              href="https://wa.me/918919583106"
               target="_blank"
               rel="noopener noreferrer"
             >
