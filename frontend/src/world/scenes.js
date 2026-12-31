@@ -21,6 +21,12 @@ export const SCENES = {
   "laptop-page": { model: "laptop", ground: YELLOW, text: "dark", wide: [1.95, 0.05, 1.05], tall: [0, 0.95, 0.74], turn: -0.42, sway: 0.12 },
   "robot-page": { model: "robot", ground: SKY, text: "dark", wide: [1.95, 0.05, 1.0], tall: [0, 1.0, 0.7], turn: -0.4 },
   none: { ground: WHITE, text: "dark" },
+  "pic-row": { ground: "#1341fd", text: "light" },
+  "pic-studio": { ground: "#1844fc", text: "light" },
+  "pic-launch": { ground: "#133dfe", text: "light" },
+  "pic-spiral": { ground: "#0c0f18", text: "light" },
+  "pic-app": { ground: "#b59dfd", text: "dark" },
+  "pic-software": { ground: "#7cdafb", text: "dark" },
   "none-ink": { ground: INK, text: "light" },
 };
 /* The section in the middle of the screen sets the page colour. Works with or without WebGL. */

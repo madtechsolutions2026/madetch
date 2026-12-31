@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { SHOTS, MORE, TYPES, CASE_BY_ID, CASES } from "../data/projects";
 import { CHAPTERS, STEPS } from "../data/home";
 import { SERVICE_PAGES } from "../data/servicePages";
-import { A, Arrow, Faqs, file } from "./ui";
+import { A, Arrow, Band, Faqs, Pic, file } from "./ui";
 import { Rows, Talk } from "./Home";
 import { Channels } from "./Enquiry";
 
@@ -37,6 +37,9 @@ export function Portfolio() {
           {more.length > 0 && <><h2 className="mid">{shots.length ? "Apps, platforms and more websites" : "Apps and platforms"}</h2><Rows items={more} /></>}
         </div>
       </section>
+      <Band pic="spiral" title="Yours goes on top" text="Tell us what you do, and see a working demo in 48 hours.">
+        <A className="btn" to="/contact">Start a project <Arrow /></A>
+      </Band>
       <Talk />
     </>
   );
@@ -80,9 +83,9 @@ export const Services = () => (
       <A className="btn" to="/contact">Start a project <Arrow /></A>
     </Top>
     <section className="plain" data-scene="none">
-      <div className="wrap offers">
+      <div className="wrap offers pics">
         {CHAPTERS.map((c) => (
-          <article key={c.scene}><h2>{c.title}</h2><div><p>{c.text}</p><ul>{c.list.map((l) => <li key={l}>{l}</li>)}</ul><A className="link" to={c.to}>{c.more} <Arrow /></A></div></article>
+          <article key={c.scene}><Pic n={c.pic} /><div><h2>{c.title}</h2><p>{c.text}</p><ul>{c.list.map((l) => <li key={l}>{l}</li>)}</ul><A className="link" to={c.to}>{c.more} <Arrow /></A></div></article>
         ))}
       </div>
     </section>
@@ -95,6 +98,7 @@ const Steps = () => (
     <div className="wrap"><h2>From empty plot to open for business</h2><ol>{STEPS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}</ol></div>
   </section>
 );
+const PIC = { "/website-development-hyderabad": "launch", "/mobile-app-development-hyderabad": "app", "/custom-software-development-hyderabad": "software" };
 const HEAD = { "/website-development-hyderabad": "laptop-page", "/mobile-app-development-hyderabad": "phone", "/custom-software-development-hyderabad": "robot-page" };
 export function Service({ page }) {
   return (
@@ -116,6 +120,11 @@ export function Service({ page }) {
         {page.work.some((id) => CASE_BY_ID[id]?.shot) && (
           <div className="wrap"><h2 className="mid">Related work</h2><div className="grid">{page.work.filter((id) => CASE_BY_ID[id]?.shot).map((id) => <Card key={id} p={CASE_BY_ID[id]} />)}</div></div>
         )}
+      </section>
+      <Band pic={PIC[page.path]} title="See yours before you pay" text="We build a working piece of your project in 48 hours. You decide after that.">
+        <A className="btn" to="/contact">Get a free demo <Arrow /></A>
+      </Band>
+      <section className="plain" data-scene="none">
         <div className="wrap split"><h2>Common questions</h2><Faqs items={page.faqs} /></div>
         <nav className="wrap others" aria-label="Other services">{SERVICE_PAGES.filter((s) => s.path !== page.path).map((s) => <A key={s.path} className="link" to={s.path}>{s.nav} in Hyderabad <Arrow /></A>)}</nav>
       </section>
@@ -129,6 +138,9 @@ export const About = () => (
       <p className="lead">MadTech Solutions is a design and development studio in Hyderabad. Give us the thing you do in the real world, and we find its digital shape.</p>
       <A className="btn" to="/portfolio">See the work <Arrow /></A>
     </Top>
+    <section className="studio" data-scene="pic-studio">
+      <img src={file("/pictures/studio.webp")} srcSet={`${file("/pictures/studio-s.webp")} 900w, ${file("/pictures/studio.webp")} 2000w`} sizes="100vw" width="2000" height="1125" loading="lazy" alt="Block model of a design studio with desks, sticky notes and the Charminar in the window" />
+    </section>
     <section className="plain" data-scene="none">
       <div className="wrap offers">
         {[

@@ -1,4 +1,5 @@
 import React, { createContext, useContext } from "react";
+import { PICS } from "../data/home";
 export const Nav = createContext(() => {});
 export const WA = "https://wa.me/917095682464";
 export const wa = (t) => `${WA}?text=${encodeURIComponent(t)}`;
@@ -38,6 +39,19 @@ export const Icon = ({ n }) => {
   }[n];
   return <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="1.900" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 };
+export const Pic = ({ n }) => {
+  const { w = 800, h = 800, alt } = PICS[n];
+  return <img src={file(`/pictures/${n}.webp`)} width={w} height={h} loading="lazy" alt={alt} />;
+};
+/* Full-width colour band that continues the flat background of its picture. */
+export const Band = ({ pic, title, text, children }) => (
+  <section className={`band ${PICS[pic].light ? "light" : ""}`} data-scene={`pic-${pic}`} style={{ "--c": PICS[pic].ground }}>
+    <div className="wrap">
+      <div><h2>{title}</h2><p className="lead">{text}</p>{children}</div>
+      <Pic n={pic} />
+    </div>
+  </section>
+);
 export const Faqs = ({ items }) => (
   <div className="faqs">
     {items.map(({ q, a }, i) => (

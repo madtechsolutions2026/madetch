@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { SHOTS, MORE, CASE_BY_ID } from "../data/projects";
-import { CHAPTERS, HERO, HOME_FAQS, STEPS } from "../data/home";
-import { A, Arrow, Faqs, wa } from "./ui";
+import { CHAPTERS, HERO, HOME_FAQS, PICS, STEPS, TILES } from "../data/home";
+import { A, Arrow, Faqs, Pic, file, wa } from "./ui";
 import { Channels, Enquiry } from "./Enquiry";
 
 function Hero() {
@@ -106,6 +106,17 @@ export default function Home({ front, onWords }) {
           <A className="btn" to="/portfolio">All {SHOTS.length + MORE.length} projects <Arrow /></A>
         </div>
       </section>
+      <section className="tiles" data-scene="none">
+        <h2>What do you need made?</h2>
+        <div>
+          {TILES.map((t) => (
+            <A key={t.pic} to={t.to} className={PICS[t.pic].light ? "light" : ""} style={{ "--c": PICS[t.pic].ground }}>
+              <Pic n={t.pic} />
+              <h3>{t.name} <Arrow /></h3>
+            </A>
+          ))}
+        </div>
+      </section>
       <section className="build" data-scene="shop">
         <div className="wrap">
           <h2>From empty plot to open for business</h2>
@@ -113,6 +124,13 @@ export default function Home({ front, onWords }) {
             {STEPS.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
           </ol>
         </div>
+      </section>
+      <section className="line-up" data-scene="pic-row">
+        <div className="wrap">
+          <h2>Whatever you do, we can build it</h2>
+          <A className="btn" to="/contact">Start a project <Arrow /></A>
+        </div>
+        <img src={file("/pictures/row.webp")} srcSet={`${file("/pictures/row-s.webp")} 1000w, ${file("/pictures/row.webp")} 1920w`} sizes="(max-width: 900px) 170vw, 100vw" width="1920" height="560" loading="lazy" alt="Scooter, camera, watch, crystal, house and robot standing in a row, all built from small blocks" />
       </section>
       <section className="plain" data-scene="none">
         <div className="wrap split">
