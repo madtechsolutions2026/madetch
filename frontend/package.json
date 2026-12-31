@@ -10,8 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "canvas-confetti": "^1.9.4",
-    "framer-motion": "^14.10.1",
+    "@fontsource-variable/anybody": "^6.0.2",
+    "@fontsource-variable/figtree": "^6.0.1",
     "lucide-react": "^1.30.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",

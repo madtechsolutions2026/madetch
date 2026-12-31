@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const ssr = join(root, "dist-ssr");
-const { ALL_PATHS, getSeo, getSchema, render, SITE } = await import(
+const { ALL_PATHS, getSeo, getSchema, render, SCENES, SITE } = await import(
   pathToFileURL(join(ssr, "entry-server.js")).href
 );
 const template = readFileSync(join(dist, "index.html"), "utf8");
@@ -54,16 +54,14 @@ function page(path) {
     )
     .join("\n    ");
   h = swap(h, /<\/head>/, `  ${ld}\n  </head>`);
-  /* Same body class App.jsx sets, so styles are right before JavaScript runs */
-  h = swap(
-    h,
-    /<body>/,
-    `<body class="${path.startsWith("/squadride") ? "sr-page" : "studio-theme"}">`,
-  );
+  /* The first section's colour, so the page is right before JavaScript runs */
+  const body = render(path);
+  const scene = SCENES[/data-scene="([^"]+)"/.exec(body)?.[1]] || SCENES.none;
+  h = swap(h, /<html lang="en">/, `<html lang="en" data-ink="${scene.text}" style="--ground:${scene.ground}">`);
   return swap(
     h,
     /<div id="root"><\/div>/,
-    `<div id="root">${render(path)}</div>`,
+    `<div id="root">${body}</div>`,
   );
 }
 for (const path of ALL_PATHS) {

@@ -3,16 +3,16 @@
 import { COMPANY } from "./siteContent";
 import { LEGAL_BY_PATH } from "./legalContent";
 import { SERVICE_PAGES, SERVICE_BY_PATH } from "./servicePages";
-import { SHOWCASE } from "../components/ProfessionalStudio";
-import { HOME_FAQS } from "../components/NeumorphHome";
+import { CASES as SHOWCASE } from "./projects";
+import { HOME_FAQS } from "./home";
 
 export const SITE = COMPANY.site;
 const BRAND = "MadTech Solutions";
 const PAGES = {
   "/": {
-    title: "MadTech Solutions | Websites, Apps & Software, Hyderabad",
+    title: "MadTech Solutions | 3D Websites, Apps & Software, Hyderabad",
     description:
-      "MadTech Solutions is a Hyderabad studio for UI/UX design, websites, mobile apps and business software. See a working demo in 48 hours, before you pay a deposit.",
+      "MadTech Solutions is a Hyderabad studio for 3D websites, online stores, mobile apps and business software. See a working demo in 48 hours, before you pay a deposit.",
   },
   "/services": {
     title: "Web, App & Software Development Services | MadTech Solutions",
