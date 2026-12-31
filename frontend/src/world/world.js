@@ -426,7 +426,7 @@ export async function createWorld(canvas, { onReady, onCard, onFront, projects }
   let front = -1, slow = 0, tier = 0, frames = 0, revealed = false;
   function frame(now) {
     if (dead) return;
-    const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+    const dt = Math.min(0.4, (now - last) / 1000 || 0.016);
     last = now;
     pick();
     if (!sc) return;
@@ -481,7 +481,7 @@ export async function createWorld(canvas, { onReady, onCard, onFront, projects }
         s.asked = true;
         Promise.all([tex(s.list[0]), tex(s.list[1])]).then(([a]) => { um.a.value = um.b.value = a; s.ready = !!a; });
       }
-      um.o.value += ((on && s.ready ? 1 : 0) - um.o.value) * (on ? k * 1.4 : Math.min(1, dt * 14));
+      um.o.value += ((on && s.ready ? 1 : 0) - um.o.value) * (on ? Math.min(1, k * 1.4) : Math.min(1, dt * 14));
       s.mesh.visible = um.o.value > 0.01;
       if (on && s.ready) {
         s.at += dt;
